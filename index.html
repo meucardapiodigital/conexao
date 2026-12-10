@@ -197,6 +197,7 @@ footer img{width:64px;opacity:.85;margin-bottom:6px;border-radius:50%}
 .inp.err{border-color:var(--red);animation:shake .3s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--or) 50%),linear-gradient(135deg,var(--or) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat}
+.ruanum{display:grid;grid-template-columns:1fr 92px;gap:10px}
 .geo{width:100%;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:12px;border:1.5px dashed var(--or);color:var(--y);font-weight:800;background:rgba(255,122,0,.07)}
 .geo.ok{border-style:solid;border-color:var(--ok);color:#86efac;background:rgba(34,197,94,.08)}
 .perfil{padding:12px 14px;border-radius:14px;background:var(--sf);border:1px solid var(--ln);font-size:14px;line-height:1.5}
@@ -342,7 +343,8 @@ body:not(.temcart) #trkBtn{bottom:calc(18px + env(safe-area-inset-bottom))}
       <div id="telBox"><label class="fld" for="pTel">Seu WhatsApp</label><input class="inp" id="pTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(92) 9 9999-9999"></div>
       <div id="endBox">
         <label class="fld" for="pBairro">Bairro</label><select class="inp" id="pBairro"></select>
-        <label class="fld" for="pEnd">Rua e número</label><input class="inp" id="pEnd" autocomplete="street-address" placeholder="Ex.: Rua das Flores, 120">
+        <div class="ruanum"><div><label class="fld" for="pEnd">Nome da rua</label><input class="inp" id="pEnd" autocomplete="address-line1" placeholder="Ex.: Rua das Flores"></div>
+          <div><label class="fld" for="pNum">Número</label><input class="inp" id="pNum" inputmode="numeric" autocomplete="off" placeholder="Nº"></div></div>
         <label class="fld" for="pRef">Complemento / ponto de referência</label><input class="inp" id="pRef" placeholder="Ex.: casa azul, perto da escola">
       </div>
       <label class="check" id="salvarBox"><input type="checkbox" id="pSalvar" checked> Lembrar meus dados neste celular</label>
@@ -537,7 +539,7 @@ $("#dMenos").onclick = () => { DQ = Math.max(1, DQ - 1); renderDet(); };
 $("#dAdd").onclick = () => { const it = ITEMS[DET]; if(!it || it.disp === false) return; if(!aberto()){ toast("Estamos fechados agora 😴"); return; } fechar("det"); add(DET, DQ); };
 
 /* ---------- finalizar ---------- */
-const perfilOk = () => PERFIL.nome && PERFIL.tel && (MODO !== "entrega" || (PERFIL.endereco && PERFIL.bairro));
+const perfilOk = () => PERFIL.nome && PERFIL.tel && (MODO !== "entrega" || (PERFIL.endereco && PERFIL.numero && PERFIL.bairro));
 function renderCheckout(){
   $$("#modo .opt").forEach(b => b.classList.toggle("on", b.dataset.v === MODO));
   $$("#pag .opt").forEach(b => b.classList.toggle("on", b.dataset.v === PAG));
@@ -549,8 +551,8 @@ function renderCheckout(){
   $("#telBox").style.display = MODO === "mesa" ? "none" : "";
   $("#endBox").style.display = MODO === "entrega" ? "" : "none";
   $("#salvarBox").style.display = MODO === "mesa" ? "none" : "";
-  $("#perfilResumo").innerHTML = resumo ? `<div class="perfil">👋 Olá, <span class="hi">${esc(PERFIL.nome)}</span>!<br>📱 ${esc(PERFIL.tel)}${MODO === "entrega" ? `<br>📍 ${esc(PERFIL.endereco)} — ${esc(PERFIL.bairro === "__outro" ? "outro bairro" : PERFIL.bairro)}${PERFIL.ref ? `<br><span class="muted">${esc(PERFIL.ref)}</span>` : ""}` : ""}</div><button class="link" id="editar">Alterar meus dados</button>` : "";
-  if(!resumo){ ["pNome:nome","pTel:tel","pEnd:endereco","pRef:ref"].forEach(x => { const [i,k] = x.split(":"); if(!$("#"+i).value) $("#"+i).value = PERFIL[k] || ""; });
+  $("#perfilResumo").innerHTML = resumo ? `<div class="perfil">👋 Olá, <span class="hi">${esc(PERFIL.nome)}</span>!<br>📱 ${esc(PERFIL.tel)}${MODO === "entrega" ? `<br>📍 ${esc(PERFIL.endereco)}, nº ${esc(PERFIL.numero)} — ${esc(PERFIL.bairro === "__outro" ? "outro bairro" : PERFIL.bairro)}${PERFIL.ref ? `<br><span class="muted">${esc(PERFIL.ref)}</span>` : ""}` : ""}</div><button class="link" id="editar">Alterar meus dados</button>` : "";
+  if(!resumo){ ["pNome:nome","pTel:tel","pEnd:endereco","pNum:numero","pRef:ref"].forEach(x => { const [i,k] = x.split(":"); if(!$("#"+i).value) $("#"+i).value = PERFIL[k] || ""; });
     if(!$("#pBairro").value && PERFIL.bairro) $("#pBairro").value = PERFIL.bairro; }
   else $("#pBairro").value = PERFIL.bairro || "";
   const g = GEO(); $("#geoBtn").style.display = MODO === "entrega" ? "" : "none"; $("#geoBtn").classList.toggle("ok", !!g);
@@ -563,7 +565,7 @@ function mensagemPedido(p){
   return [`*Novo pedido #${p.num}* · ${tipo}`, 0,
     `*Cliente:* ${p.cliente.nome}`, p.cliente.tel && `*Telefone:* ${p.cliente.tel}`, 0,
     ...p.itens.map(i => `• ${i.q}x ${i.n} — ${brl(i.q*i.p)}`), 0,
-    p.end && `*Endereço:* ${p.end.rua} — ${p.end.bairro}`, p.end?.ref && `*Referência:* ${p.end.ref}`, p.end?.loc && `*Localização:* ${p.end.loc}`,
+    p.end && `*Endereço:* ${p.end.rua}${p.end.num ? ", nº " + p.end.num : ""} — ${p.end.bairro}`, p.end?.ref && `*Referência:* ${p.end.ref}`, p.end?.loc && `*Localização:* ${p.end.loc}`,
     p.modo === "entrega" && (p.taxaCombinar ? "*Entrega:* taxa a combinar" : `*Entrega:* ${p.taxa ? brl(p.taxa) : "grátis"}`),
     `*Total:* ${brl(p.total)}${p.taxaCombinar ? " + taxa de entrega" : ""}`, `*Pagamento:* ${p.pag}${p.troco ? ` (troco para ${p.troco})` : ""}`,
     p.obs && `*Obs.:* ${p.obs}`, 0, `Acompanhar pedido: ${p.link || BASE_URL + "?pedido=" + p.id}`
@@ -572,7 +574,7 @@ function mensagemPedido(p){
 function enviar(){
   if(!Object.keys(CART).length) return;
   const resumo = $("#perfilForm").style.display === "none";
-  const p = resumo ? { ...PERFIL } : { nome: $("#pNome").value.trim(), tel: $("#pTel").value.trim(), bairro: $("#pBairro").value, endereco: $("#pEnd").value.trim(), ref: $("#pRef").value.trim() };
+  const p = resumo ? { ...PERFIL } : { nome: $("#pNome").value.trim(), tel: $("#pTel").value.trim(), bairro: $("#pBairro").value, endereco: $("#pEnd").value.trim(), numero: $("#pNum").value.trim(), ref: $("#pRef").value.trim() };
   const mesaN = $("#pMesa").value.trim();
   if(!resumo){
     if(!p.nome) return marca($("#pNome"));
@@ -580,6 +582,7 @@ function enviar(){
     if(MODO !== "mesa" && soDigitos(p.tel).length < 10) return marca($("#pTel"));
     if(MODO === "entrega" && !p.bairro) return marca($("#pBairro"));
     if(MODO === "entrega" && !p.endereco) return marca($("#pEnd"));
+    if(MODO === "entrega" && !p.numero) return marca($("#pNum"));
   }
   if(!PAG){ $$("#pag .opt").forEach(b => marca(b)); return; }
   if(!WHATS.length) return erro("O WhatsApp do lanche não está configurado. Tente mais tarde.");
@@ -589,7 +592,7 @@ function enviar(){
   const ids = Object.keys(CART), sub = subtotal(), tx = taxaAtual(), g = GEO(), agora = Date.now(), id = DB.idPedido();
   const ped = { loja: LOJA_ID, num: novoNumero(), dia: hojeISO(), criado: agora, status: "recebido", hist: { recebido: agora },
     cliente: { nome: p.nome, tel: MODO === "mesa" ? "" : p.tel }, modo: MODO, mesa: MODO === "mesa" ? mesaN : "",
-    end: MODO === "entrega" ? { rua: p.endereco, num: "", bairro: p.bairro === "__outro" ? "Outro bairro" : p.bairro, comp: "", ref: p.ref || "", loc: g ? `https://maps.google.com/?q=${g.lat},${g.lng}` : "" } : null,
+    end: MODO === "entrega" ? { rua: p.endereco, num: p.numero || "", bairro: p.bairro === "__outro" ? "Outro bairro" : p.bairro, comp: "", ref: p.ref || "", loc: g ? `https://maps.google.com/?q=${g.lat},${g.lng}` : "" } : null,
     itens: ids.map(k => ({ n: ITEMS[k].nome, det: [], q: CART[k], p: precoDe(ITEMS[k]).fin })),
     subtotal: sub, taxa: typeof tx === "number" ? tx : 0, taxaCombinar: tx === "combinar" || tx === null, total: sub + (typeof tx === "number" ? tx : 0),
     pag: PAG, troco: PAG === "Dinheiro" ? $("#troco").value.trim() : "", obs: $("#obs").value.trim(), via: "whatsapp" };
