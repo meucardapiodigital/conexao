@@ -615,7 +615,7 @@ function acompanhar(id, abre){ TRKoff && TRKoff(); ultSt = null; TRKid = id;
 function bip(){ try{ const a = window._ac = window._ac || new (window.AudioContext||window.webkitAudioContext)(), t = a.currentTime; [880,1320].forEach((f,i) => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = f; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.0001,t+i*.18); g.gain.exponentialRampToValueAtTime(.25,t+i*.18+.02); g.gain.exponentialRampToValueAtTime(.0001,t+i*.18+.3); o.start(t+i*.18); o.stop(t+i*.18+.32); }); }catch(e){} }
 const lab = (p,k) => k === "pronto" ? (p.modo === "mesa" ? "Pronto — já vamos levar" : p.modo === "balcao" ? "Pronto para retirar" : "Pedido pronto") : k === "entregue" ? (p.modo === "mesa" ? "Servido na mesa" : p.modo === "balcao" ? "Retirado" : "Entregue") : STATUS[k].t;
 const sub = (p,k) => k === "pronto" ? (p.modo === "mesa" ? "Seu pedido já vai chegar à mesa." : p.modo === "balcao" ? "Pode vir buscar no balcão." : "Já vai sair para entrega.") : STATUS[k].d;
-let DONO = false; DB.logado(ok => { DONO = ok; if(TRK) desenhaTrk(); });
+let DONO = false; DB.logado(ok => { DONO = false; if(!ok){ if(TRK) desenhaTrk(); return; } DB.verificarDono().then(() => { DONO = true; if(TRK) desenhaTrk(); }).catch(() => {}); });
 function previsao(p){ const c = L(), pr = +c.tempo_preparo || 0, en = +c.tempo_entrega || 0; if(!pr) return "";
   const base = (p.hist && p.hist.preparo) || p.criado; const fim = base + (pr + (p.modo === "entrega" ? en : 0)) * 60000;
   return p.modo === "entrega" ? `Previsão de chegada: por volta de ${hm(fim)}` : `Previsão: pronto por volta de ${hm(base + pr*60000)}`; }

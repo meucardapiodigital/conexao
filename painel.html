@@ -314,6 +314,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
       </div>
       <div class="card"><h3>Link do cardápio</h3><div class="lnk" id="lnk"></div>
         <div class="row" style="margin-top:10px"><button class="btn" id="bCopy" style="flex:1"><svg class="ic"><use href="#i-copy"/></svg>Copiar link</button><a class="btn" href="./" target="_blank" style="flex:1"><svg class="ic"><use href="#i-ext"/></svg>Abrir</a></div></div>
+      <p class="hint" id="contaTx" style="text-align:center;margin-bottom:8px"></p>
       <button class="btn w x" data-sair><svg class="ic"><use href="#i-out"/></svg>Sair do painel</button>
     </section>
   </main>
@@ -375,15 +376,23 @@ const fmt = n => n == null || isNaN(n) ? "" : (+n).toFixed(2).replace(".", ",");
 
 /* ---------- login ---------- */
 async function entrar(){ $("#lerr").textContent = ""; $("#bEntrar").disabled = true;
-  try { await DB.entrar($("#lEmail").value.trim(), $("#lSenha").value, $("#lManter").checked); iniciar(); }
+  try { await DB.entrar($("#lEmail").value.trim(), $("#lSenha").value, $("#lManter").checked); }
   catch(e){ $("#lerr").textContent = DB.modo === "demo" ? "No modo demonstração a senha é 1234." : DB.modo === "offline" ? "Sem internet. Confira a conexão." : "E-mail ou senha incorretos."; }
   finally { $("#bEntrar").disabled = false; } }
 $("#bEntrar").onclick = entrar; $("#lSenha").onkeydown = e => { if(e.key === "Enter") entrar(); };
 let iniciado = false;
 document.addEventListener("click", async e => { if(e.target.closest("[data-sair]")){ if(SUJO && !confirm("Sair sem salvar as alterações?")) return; await DB.sair(); location.reload(); } });
 
-function iniciar(){ if(iniciado) return; iniciado = true;
+async function iniciar(){ if(iniciado) return; iniciado = true;
+  /* só entra se a conta for mesmo do Conexão Sabor (o mesmo celular pode estar logado em outra loja) */
+  try { await DB.verificarDono(); }
+  catch(e){ iniciado = false; const em = DB.email();
+    if(e && /permission/i.test(e.code || "")){ await DB.sair(); $("#lEmail").value = ""; $("#lSenha").value = "";
+      $("#lerr").textContent = `A conta ${em || "usada"} não é do Lanche Conexão Sabor. Entre com o e-mail e a senha do Conexão Sabor.`; }
+    else $("#lerr").textContent = "Sem internet para conferir a conta. Confira a conexão e tente de novo.";
+    $("#login").style.display = ""; $("#app").style.display = "none"; return; }
   $("#login").style.display = "none"; $("#app").style.display = "block"; mostra("cardapio");
+  $("#contaTx").textContent = "Conectado como " + (DB.email() || "—");
   DB.ouvirAberto(a => { ABERTO = a; desenhaLoja(); });
   DB.ouvirCatalogo(c => {
     if(c && c.itens){ if(SUJO && CAT) return; CAT = normaliza(c); desenhaTudo(); return; }

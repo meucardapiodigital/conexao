@@ -159,6 +159,10 @@ const DB = (() => {
         const r = await A.signInWithEmailAndPassword(email, senha);
         try { if(window.PasswordCredential && manter!==false) navigator.credentials.store(new PasswordCredential({ id: email, password: senha })); } catch(e){}
         return r; },
+      /* confere se a conta conectada é mesmo a desta loja (grava sem mudar nada) */
+      async verificarDono(){ const ref = cfg.doc("disponibilidade"), s = await ref.get(), d = s.exists ? s.data() : {};
+        await ref.set(typeof d.aberto === "boolean" ? { aberto: d.aberto } : { atualizado: d.atualizado || Date.now() }, { merge: true }); },
+      email(){ const u = temAuth() && firebase.auth().currentUser; return u ? u.email : ""; },
       sair(){ return temAuth() ? firebase.auth().signOut() : Promise.resolve(); },
       logado(cb){ if(!temAuth()){ cb(false); return () => {}; } return firebase.auth().onAuthStateChanged(u => cb(!!u, u && u.email)); }
     };
@@ -167,7 +171,7 @@ const DB = (() => {
     const falha = async () => { throw new Error("offline"); };
     return { modo:"offline", ouvirCatalogo(cb){ cb(undefined); return ()=>{}; }, salvarCatalogo:falha, lerOff:async()=>({}), foto:async()=>"", salvarFoto:falha, apagarFoto:falha,
       ouvirAberto(cb){ cb(undefined); return ()=>{}; }, salvarAberto:falha, idPedido:()=>"l"+novoId(), criarPedido:falha, ouvirPedido(id,cb){ cb(undefined); return ()=>{}; },
-      status:falha, entrar:falha, sair:async()=>{}, logado(cb){ cb(false); return ()=>{}; } };
+      status:falha, entrar:falha, verificarDono:falha, email:()=>"", sair:async()=>{}, logado(cb){ cb(false); return ()=>{}; } };
   }
   /* ---------- MODO DEMONSTRAÇÃO (?demo=1): tudo fica neste navegador ---------- */
   const K = "demo_" + LOJA_ID + "_", ls = localStorage;
@@ -193,8 +197,9 @@ const DB = (() => {
     async status(id, st){ const p = ler("ped_" + id, null); if(p) grava("ped_" + id, { ...p, status: st, hist: { ...p.hist, [st]: Date.now() } }); },
     async entrar(email, senha){ if (senha !== "1234") throw new Error("Senha incorreta"); grava("login", email || "demo"); },
     async sair(){ ls.removeItem(K + "login"); },
+    async verificarDono(){}, email(){ return ler("login", ""); },
     logado(cb){ return sub(() => cb(!!ler("login", ""), ler("login", ""))); }
   };
 })();
-const ERRO = e => { const c = e && (e.code || e.message || ""); return /permission/i.test(c) ? "O banco recusou a gravação (permissão). Saia e entre de novo no painel; se continuar, fale com o suporte." :
+const ERRO = e => { const c = e && (e.code || e.message || ""); return /permission/i.test(c) ? `A conta conectada${DB.email() ? " (" + DB.email() + ")" : ""} não tem permissão nesta loja. Toque em Sair e entre com o e-mail do Lanche Conexão Sabor.` :
   /offline|unavailable|network/i.test(c) ? "Sem internet agora. Confira a conexão e tente de novo." : "Não foi possível salvar. Tente de novo."; };
