@@ -235,13 +235,6 @@ body:not(.temcart) #trkBtn{bottom:calc(18px + env(safe-area-inset-bottom))}
 .res .t{border-top:1px dashed var(--ln);margin-top:6px;padding-top:8px;font-weight:900;font-size:16px}
 .sbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:8px;padding:13px;border-radius:14px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);font-weight:800;text-decoration:none;font-size:14.5px}
 .sbtn.zap{background:var(--zap);border-color:var(--zap);color:#fff}
-.dono{margin-top:14px;padding:14px;border-radius:16px;border:2px dashed var(--y);background:rgba(255,194,26,.06)}
-.dono h4{display:flex;align-items:center;gap:8px;color:var(--y);font-size:14px;margin-bottom:4px}
-.dono p{font-size:12.5px;color:var(--mu);margin-bottom:10px;font-weight:600}
-.dono .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.dono .g button{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 8px;border-radius:12px;font-weight:900;font-size:13.5px;color:#fff;background:#3a2018}
-.dono .g button.on{background:var(--ok)}
-.dono .g button.x{color:#fca5a5}
 .toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));z-index:70;transform:translate(-50%,-160px);visibility:hidden;display:flex;align-items:center;gap:8px;background:var(--grad);color:#2a0a00;font-weight:900;padding:11px 18px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.45);transition:transform .4s cubic-bezier(.2,1.3,.4,1);white-space:nowrap;max-width:92vw}
 .toast.show{transform:translate(-50%,0);visibility:visible}
 /* neve (tema de Natal) */
@@ -376,7 +369,6 @@ body:not(.temcart) #trkBtn{bottom:calc(18px + env(safe-area-inset-bottom))}
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="base.js"></script>
 <script>
 const IC = (n, c="") => `<svg class="ic ${c}"><use href="#i-${n}"/></svg>`;
@@ -568,7 +560,7 @@ function mensagemPedido(p){
     p.end && `*Endereço:* ${p.end.rua}${p.end.num ? ", nº " + p.end.num : ""} — ${p.end.bairro}`, p.end?.ref && `*Referência:* ${p.end.ref}`, p.end?.loc && `*Localização:* ${p.end.loc}`,
     p.modo === "entrega" && (p.taxaCombinar ? "*Entrega:* taxa a combinar" : `*Entrega:* ${p.taxa ? brl(p.taxa) : "grátis"}`),
     `*Total:* ${brl(p.total)}${p.taxaCombinar ? " + taxa de entrega" : ""}`, `*Pagamento:* ${p.pag}${p.troco ? ` (troco para ${p.troco})` : ""}`,
-    p.obs && `*Obs.:* ${p.obs}`, 0, `Acompanhar pedido: ${p.link || BASE_URL + "?pedido=" + p.id}`
+    p.obs && `*Obs.:* ${p.obs}`
   ].filter(x => x === 0 || (typeof x === "string" && x)).map(x => x === 0 ? "" : x).join("\n").replace(/\n{3,}/g, "\n\n");
 }
 function enviar(){
@@ -618,7 +610,7 @@ function acompanhar(id, abre){ TRKoff && TRKoff(); ultSt = null; TRKid = id;
 function bip(){ try{ const a = window._ac = window._ac || new (window.AudioContext||window.webkitAudioContext)(), t = a.currentTime; [880,1320].forEach((f,i) => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = f; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.0001,t+i*.18); g.gain.exponentialRampToValueAtTime(.25,t+i*.18+.02); g.gain.exponentialRampToValueAtTime(.0001,t+i*.18+.3); o.start(t+i*.18); o.stop(t+i*.18+.32); }); }catch(e){} }
 const lab = (p,k) => k === "pronto" ? (p.modo === "mesa" ? "Pronto — já vamos levar" : p.modo === "balcao" ? "Pronto para retirar" : "Pedido pronto") : k === "entregue" ? (p.modo === "mesa" ? "Servido na mesa" : p.modo === "balcao" ? "Retirado" : "Entregue") : STATUS[k].t;
 const sub = (p,k) => k === "pronto" ? (p.modo === "mesa" ? "Seu pedido já vai chegar à mesa." : p.modo === "balcao" ? "Pode vir buscar no balcão." : "Já vai sair para entrega.") : STATUS[k].d;
-let DONO = false; DB.logado(ok => { DONO = false; if(!ok){ if(TRK) desenhaTrk(); return; } DB.verificarDono().then(() => { DONO = true; if(TRK) desenhaTrk(); }).catch(() => {}); });
+
 function previsao(p){ const c = L(), pr = +c.tempo_preparo || 0, en = +c.tempo_entrega || 0; if(!pr) return "";
   const base = (p.hist && p.hist.preparo) || p.criado; const fim = base + (pr + (p.modo === "entrega" ? en : 0)) * 60000;
   return p.modo === "entrega" ? `Previsão de chegada: por volta de ${hm(fim)}` : `Previsão: pronto por volta de ${hm(base + pr*60000)}`; }
@@ -630,7 +622,6 @@ function desenhaTrk(){ const p = TRK, bt = $("#trkBtn"); if(!p){ bt.classList.re
   $("#trkT").textContent = `Pedido #${p.num}`;
   const zap = WHATS[0] || "", prev = !fim && p.status !== "cancelado" ? previsao(p) : "";
   const cabe = p.status === "recebido" ? ["Pedido enviado!", "Assim que o lanche confirmar no WhatsApp, o status muda aqui sozinho."] : [lab(p, p.status), sub(p, p.status)];
-  const tel = zapNum(p.cliente && p.cliente.tel);
   $("#trkB").innerHTML = `<div class="trkh ${p.status}"><div class="mini"><div class="masc"><img src="img/mascote-corpo.webp" alt=""><img class="me" src="img/mascote-mao-esq.webp" alt=""><img class="md" src="img/mascote-mao-dir.webp" alt=""></div></div>
       <div><b>${cabe[0]}</b><small>${cabe[1]}</small></div></div>
     ${p.status === "cancelado" ? "" : `<ol class="steps">${et.map((k,i) => `<li class="${i < at ? "done" : i === at ? (fim ? "done" : "cur") : ""}"><span class="b">${IC(i < at || (fim && i === at) ? "check" : STI[k])}</span><span class="t"><b>${lab(p,k)}</b><small>${p.hist && p.hist[k] ? hm(p.hist[k]) : i === at + 1 && !fim ? "aguardando…" : ""}</small></span></li>`).join("")}</ol>`}
@@ -638,29 +629,15 @@ function desenhaTrk(){ const p = TRK, bt = $("#trkBtn"); if(!p){ bt.classList.re
     <div class="res"><b>Resumo${p.modo === "mesa" ? ` · Mesa ${esc(p.mesa)}` : ""}</b>${(p.itens||[]).map(i => `<div><span>${i.q}x ${esc(i.n)}</span><span>${brl(i.p*i.q)}</span></div>`).join("")}
       ${p.taxa ? `<div><span>Entrega</span><span>${brl(p.taxa)}</span></div>` : ""}<div class="t"><span>Total</span><span>${brl(p.total)}${p.taxaCombinar && p.modo === "entrega" ? " + taxa" : ""}</span></div>
       <small class="muted">${esc(p.pag)}${p.end ? ` · ${esc(p.end.bairro)}` : p.modo === "mesa" ? " · Mesa" : " · Retirada no balcão"}</small></div>
-    ${p.status === "recebido" && zap && !DONO ? `<a class="sbtn zap" target="_blank" rel="noopener" href="https://wa.me/${zap}?text=${encodeURIComponent(mensagemPedido(p))}">${IC("zap","f")} Não enviou? Abrir o WhatsApp de novo</a>` : ""}
-    ${zap && !DONO && p.status !== "recebido" ? `<a class="sbtn" target="_blank" rel="noopener" href="https://wa.me/${zap}?text=${encodeURIComponent(`Olá! Sobre o meu pedido #${p.num} (${p.cliente.nome}).`)}">${IC("zap","f")} Falar com o lanche</a>` : ""}
-    ${DONO ? donoHTML(p, tel) : ""}
+    ${p.status === "recebido" && zap ? `<a class="sbtn zap" target="_blank" rel="noopener" href="https://wa.me/${zap}?text=${encodeURIComponent(mensagemPedido(p))}">${IC("zap","f")} Não enviou? Abrir o WhatsApp de novo</a>` : ""}
+    ${zap && p.status !== "recebido" ? `<a class="sbtn" target="_blank" rel="noopener" href="https://wa.me/${zap}?text=${encodeURIComponent(`Olá! Sobre o meu pedido #${p.num} (${p.cliente.nome}).`)}">${IC("zap","f")} Falar com o lanche</a>` : ""}
+
     ${fim ? `<button class="sbtn" id="trkFim">Fazer um novo pedido</button>` : ""}`;
 }
-/* ---------- área do lanche: o dono abre o link do pedido e muda o status ---------- */
-const MSG_ST = (p, st) => { const n = (p.cliente.nome || "").split(" ")[0], c = L().nome || "Lanche Conexão Sabor";
-  return { preparo: `Olá, ${n}! 👨‍🍳 Seu pedido #${p.num} já está *em preparo* aqui no ${c}.`,
-    pronto: p.modo === "entrega" ? `✅ ${n}, seu pedido #${p.num} está *pronto* e já vai sair para entrega!` : `✅ ${n}, seu pedido #${p.num} está *pronto*! Pode vir retirar no balcão.`,
-    saiu: `🛵 ${n}, seu pedido #${p.num} *saiu para entrega*! Já já chega aí.`,
-    entregue: `🎉 Pedido #${p.num} finalizado. Obrigado pela preferência, ${n}! Volte sempre.`,
-    cancelado: `${n}, seu pedido #${p.num} foi cancelado. Qualquer dúvida, é só chamar aqui.` }[st] + `\n\nAcompanhe: ${p.link || BASE_URL + "?pedido=" + p.id}`; };
-function donoHTML(p, tel){ const et = ETAPAS(p.modo).slice(1), at = ETAPAS(p.modo).indexOf(p.status);
-  return `<div class="dono"><h4>${IC("store")} Área do lanche</h4><p>Toque na etapa: o status muda na tela do cliente${tel ? " e o WhatsApp dele abre com a mensagem pronta" : ""}.</p>
-    <div class="g">${et.map(k => `<button data-st="${k}" class="${ETAPAS(p.modo).indexOf(k) <= at ? "on" : ""}">${IC(STI[k])}${lab(p,k)}</button>`).join("")}
-    ${p.status === "recebido" ? `<button class="x" data-st="cancelado">${IC("x")}Cancelar</button>` : ""}</div></div>`; }
-async function mudaStatus(st){ const p = TRK; if(!p || !TRKid) return; if(st === "cancelado" && !confirm("Cancelar este pedido?")) return;
-  const tel = zapNum(p.cliente && p.cliente.tel); if(tel && st !== "entregue") window.open("https://wa.me/" + tel + "?text=" + encodeURIComponent(MSG_ST(p, st)), "_blank");
-  try { await DB.status(TRKid, st); toast(`${IC("check")} ${lab(p, st)}`); } catch(e){ alert(ERRO(e)); } }
 
 /* ---------- eventos ---------- */
 document.addEventListener("click", e => {
-  const t = e.target, a = t.closest("[data-add]"), o = t.closest("[data-open]"), d = t.closest("[data-dec]"), i = t.closest("[data-inc]"), ch = t.closest("[data-cat]"), cl = t.closest("[data-close]"), md = t.closest("[data-midia]"), st = t.closest("[data-st]");
+  const t = e.target, a = t.closest("[data-add]"), o = t.closest("[data-open]"), d = t.closest("[data-dec]"), i = t.closest("[data-inc]"), ch = t.closest("[data-cat]"), cl = t.closest("[data-close]"), md = t.closest("[data-midia]");
   if(a){ e.stopPropagation(); add(a.dataset.add); return; }
   if(o){ openDet(o.dataset.open); return; }
   if(i){ CART[i.dataset.inc]++; updateCart(); refreshQ(); return; }
@@ -668,7 +645,6 @@ document.addEventListener("click", e => {
   if(ch){ document.getElementById(ch.dataset.cat)?.scrollIntoView({ behavior: "smooth" }); return; }
   if(cl){ fechar(cl.dataset.close); return; }
   if(md){ DMIDIA = md.dataset.midia; renderMidia(); return; }
-  if(st){ mudaStatus(st.dataset.st); return; }
   if(t.id === "editar"){ EDITANDO = true; renderCheckout(); return; }
   if(t.closest("#trkFim")){ lsSet("cs_pedido", null); TRKoff && TRKoff(); TRK = null; desenhaTrk(); fechar("trk"); if(params.get("pedido")) history.replaceState(null, "", BASE_URL + (DEMO ? "?demo=1" : "")); }
 });

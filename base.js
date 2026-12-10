@@ -154,6 +154,7 @@ const DB = (() => {
       criarPedido(id, p){ return ped.doc(id).set({ ...p, id }); },
       ouvirPedido(id, cb){ return ped.doc(id).onSnapshot(s => cb(s.exists ? s.data() : null), () => cb(undefined)); },
       status(id, st){ return ped.doc(id).update({ status: st, ["hist." + st]: Date.now() }); },
+      ouvirPedidosHoje(cb, erro){ return ped.where("dia", "==", hojeISO()).onSnapshot(q => cb(q.docs.map(d => d.data())), erro || (() => {})); },
       async entrar(email, senha, manter){ const A = firebase.auth();
         await A.setPersistence(manter===false ? firebase.auth.Auth.Persistence.SESSION : firebase.auth.Auth.Persistence.LOCAL);
         const r = await A.signInWithEmailAndPassword(email, senha);
@@ -171,7 +172,7 @@ const DB = (() => {
     const falha = async () => { throw new Error("offline"); };
     return { modo:"offline", ouvirCatalogo(cb){ cb(undefined); return ()=>{}; }, salvarCatalogo:falha, lerOff:async()=>({}), foto:async()=>"", salvarFoto:falha, apagarFoto:falha,
       ouvirAberto(cb){ cb(undefined); return ()=>{}; }, salvarAberto:falha, idPedido:()=>"l"+novoId(), criarPedido:falha, ouvirPedido(id,cb){ cb(undefined); return ()=>{}; },
-      status:falha, entrar:falha, verificarDono:falha, email:()=>"", sair:async()=>{}, logado(cb){ cb(false); return ()=>{}; } };
+      status:falha, ouvirPedidosHoje(cb,e){ e && e(new Error("offline")); return ()=>{}; }, entrar:falha, verificarDono:falha, email:()=>"", sair:async()=>{}, logado(cb){ cb(false); return ()=>{}; } };
   }
   /* ---------- MODO DEMONSTRAÇÃO (?demo=1): tudo fica neste navegador ---------- */
   const K = "demo_" + LOJA_ID + "_", ls = localStorage;
@@ -194,6 +195,7 @@ const DB = (() => {
     idPedido(){ return "d" + novoId(); },
     async criarPedido(id, p){ grava("ped_" + id, { ...p, id }); },
     ouvirPedido(id, cb){ return sub(() => cb(ler("ped_" + id, null))); },
+    ouvirPedidosHoje(cb){ return sub(() => cb(Object.keys(ls).filter(k => k.startsWith(K + "ped_")).map(k => ler(k.slice(K.length), null)).filter(p => p && p.dia === hojeISO()))); },
     async status(id, st){ const p = ler("ped_" + id, null); if(p) grava("ped_" + id, { ...p, status: st, hist: { ...p.hist, [st]: Date.now() } }); },
     async entrar(email, senha){ if (senha !== "1234") throw new Error("Senha incorreta"); grava("login", email || "demo"); },
     async sair(){ ls.removeItem(K + "login"); },

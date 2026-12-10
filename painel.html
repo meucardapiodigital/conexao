@@ -154,6 +154,32 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 .cr .inp{flex:1;padding:11px 12px}
 .cr .mini{width:40px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--cbg2)}
 .cr .n{min-width:28px;text-align:center;color:var(--mu);font-size:12px;font-weight:800}
+/* pedidos */
+.nv em{margin-left:auto;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--r);color:#fff;font-style:normal;font-size:12px;font-weight:800;display:grid;place-items:center}.nv em:empty{display:none}
+.pd{background:var(--cbg);border:1px solid var(--ln);border-radius:18px;margin-bottom:14px;overflow:hidden;box-shadow:var(--sh)}
+.pd.novo{border-color:var(--r);box-shadow:0 0 0 2px rgba(227,25,28,.45),var(--sh)}
+.pdh{display:flex;align-items:center;gap:8px;padding:12px 14px;background:rgba(255,255,255,.03);border-bottom:1px solid var(--ln)}
+.pdh .nm{font-family:"Lilita One";font-size:22px;color:var(--y2)}
+.pdh .md{font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:#5a1418;color:#fff}
+.pdh .md.ret{background:#14532d}.pdh .md.mesa{background:#1e3a8a}
+.pdh .tm{margin-left:auto;text-align:right;font-size:12px;color:var(--mu);line-height:1.25}.pdh .tm b{display:block;color:var(--tx);font-size:13.5px}.pdh .tm b.late{color:#f87171}
+.pdb{padding:12px 14px;font-size:14px;line-height:1.45}
+.pdb .cl{display:flex;justify-content:space-between;gap:8px;font-weight:800;flex-wrap:wrap}
+.pdb .cl a{color:#4ade80;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.pdb .cl a .ic{width:16px;height:16px}
+.pdb .its{margin:8px 0;padding:8px 0;border-top:1px dashed var(--ln);border-bottom:1px dashed var(--ln)}
+.pdb .its div{display:flex;justify-content:space-between;gap:8px}
+.pdb .ob{margin-top:6px;padding:8px 10px;border-radius:10px;background:rgba(255,194,26,.1);color:var(--y2);font-weight:700;font-size:13px}
+.pdb .ad{margin-top:6px;color:#e9d6c8;font-size:13.5px}.pdb .ad a{color:#60a5fa}
+.pdb .tt{display:flex;justify-content:space-between;margin-top:8px;font-weight:800;font-size:16px}.pdb .tt span:last-child{color:var(--y)}
+.pdb .pg{color:var(--mu);font-size:12.5px;font-weight:700}
+.sts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:0 14px 14px}
+.sts button{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 8px;border-radius:12px;font-weight:800;font-size:13px;background:var(--cbg2);border:1px solid var(--ln);color:#d9cabd}
+.sts button.feito{background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.4);color:#86efac}
+.sts button.prox{background:var(--g);color:#3a0d00;border-color:transparent;box-shadow:0 3px 0 #9a3a00}
+.sts button.x{color:#fca5a5}
+.sts .ic{width:17px;height:17px}
+.stt{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--cbg2);color:var(--y2)}
 /* QR */
 .qrw{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 .prev{display:grid;place-items:center;padding:12px;border-radius:18px;background:#0b0605;border:1px solid var(--ln)}
@@ -195,6 +221,11 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
   <symbol id="i-moto" viewBox="0 0 24 24"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17H10l3.5-6H17l1.5 6"/><path d="M13.5 11 12 7.5H9"/><path d="M16 7.5h2.5"/></symbol>
   <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20.5h.01M17.5 20.5H21V17"/></symbol>
   <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6c0 1.4-1.1 2.5-2.5 2.5S16 11.4 16 10c0 1.4-1.8 2.5-4 2.5S8 11.4 8 10c0 1.4-1.1 2.5-2.5 2.5S3 11.4 3 10z"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+  <symbol id="i-chef" viewBox="0 0 24 24"><path d="M7 14.5a4 4 0 1 1 1.2-7.8A4 4 0 0 1 15.8 6.7 4 4 0 1 1 17 14.5V20H7z"/><path d="M7 17h10"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-party" viewBox="0 0 24 24"><path d="M4 20 9 7l8 8z"/><path d="M14 4v2M19 9h2M17.5 5.5 16 7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
@@ -230,7 +261,8 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
   <aside class="sb">
     <div class="sbh"><img src="img/logo.webp" alt=""><div class="sbn"><b class="L">Conexão Sabor</b><small>Painel do cardápio</small></div><button class="loja wait" data-loja><span class="d"></span><span>…</span></button></div>
     <nav class="nv" aria-label="Menu">
-      <button data-nav="cardapio" class="on"><svg class="ic"><use href="#i-menu"/></svg>Cardápio</button>
+      <button data-nav="pedidos" class="on"><svg class="ic"><use href="#i-bag"/></svg>Pedidos<em id="nPed"></em></button>
+      <button data-nav="cardapio"><svg class="ic"><use href="#i-menu"/></svg>Cardápio</button>
       <button data-nav="taxas"><svg class="ic"><use href="#i-moto"/></svg>Bairros e taxas</button>
       <button data-nav="qr"><svg class="ic"><use href="#i-qr"/></svg>QR Code das mesas</button>
       <button data-nav="loja"><svg class="ic"><use href="#i-store"/></svg>Dados da loja</button>
@@ -241,11 +273,18 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
     </div>
   </aside>
   <main class="mn">
-    <div class="top"><div><h1 id="vt">Cardápio</h1><small id="vs">Adicione, edite e tire itens do cardápio</small></div><span class="sp"></span><button class="loja wait" data-loja><span class="d"></span><span>…</span></button></div>
+    <div class="top"><div><h1 id="vt">Pedidos de hoje</h1><small id="vs"></small></div><span class="sp"></span><button class="loja wait" data-loja><span class="d"></span><span>…</span></button></div>
     <div id="banner"></div>
 
+    <!-- PEDIDOS -->
+    <section class="vw" id="v-pedidos">
+      <div class="vwh"><h1>Pedidos de hoje</h1><small>Toque na etapa: o status muda para o cliente e o WhatsApp dele abre com o aviso</small></div>
+      <div class="chs" id="pFil" style="margin-top:0"></div>
+      <div id="pLista"><div class="vazio">Carregando pedidos…</div></div>
+    </section>
+
     <!-- CARDÁPIO -->
-    <section class="vw" id="v-cardapio">
+    <section class="vw hid" id="v-cardapio">
       <div class="vwh"><h1>Cardápio</h1><small>Toque num item para editar preço, foto e descrição</small></div>
       <div id="importBox"></div>
       <div class="kp"><div><small>Itens</small><b id="kI">0</b></div><div class="r"><small>Esgotados</small><b id="kE">0</b></div><div><small>Categorias</small><b id="kC">0</b></div></div>
@@ -297,7 +336,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
         <div class="steps">
           <div><b class="n">1</b><span>O cliente monta o pedido no cardápio e toca em <b>Enviar pedido no WhatsApp</b>. A mensagem chega no seu WhatsApp com tudo: itens, endereço, pagamento e total.</span></div>
           <div><b class="n">2</b><span>O cliente volta para o cardápio e acompanha o pedido em tempo real: <b>Em preparo → Pronto → Saiu para entrega</b>.</span></div>
-          <div><b class="n">3</b><span>Para mudar o status, toque no link <b>Acompanhar pedido</b> que vem no fim da mensagem. Com este painel conectado no celular, aparece a <b>Área do lanche</b>: toque na etapa e o WhatsApp do cliente abre com o aviso pronto, é só enviar.</span></div>
+          <div><b class="n">3</b><span>O pedido também aparece na aba <b>Pedidos</b> deste painel. Toque na etapa (<b>Em preparo</b>, <b>Pronto</b>, <b>Saiu para entrega</b>): o status muda na tela do cliente e o WhatsApp dele abre com o aviso pronto, é só enviar.</span></div>
         </div></div>
       <div class="card"><h3>Dados que aparecem no cardápio</h3>
         <label class="fld" for="cNome">Nome do lanche</label><input class="inp" id="cNome">
@@ -366,7 +405,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 const IC = (n, c="") => `<svg class="ic ${c}"><use href="#i-${n}"/></svg>`;
 const CARD_URL = new URL("./", location.href).href;
 const mesaUrl = k => CARD_URL + "?mesa=" + encodeURIComponent(k);
-let CAT = null, ABERTO, VIEW = "cardapio", FILTRO = "", BUSCA = "", SUJO = false;
+let CAT = null, ABERTO, VIEW = "pedidos", FILTRO = "", BUSCA = "", SUJO = false;
 if(DB.modo === "demo") $("#demoInfo").classList.remove("hid");
 $("#lnk").textContent = CARD_URL;
 
@@ -391,7 +430,7 @@ async function iniciar(){ if(iniciado) return; iniciado = true;
       $("#lerr").textContent = `A conta ${em || "usada"} não é do Lanche Conexão Sabor. Entre com o e-mail e a senha do Conexão Sabor.`; }
     else $("#lerr").textContent = "Sem internet para conferir a conta. Confira a conexão e tente de novo.";
     $("#login").style.display = ""; $("#app").style.display = "none"; return; }
-  $("#login").style.display = "none"; $("#app").style.display = "block"; mostra("cardapio");
+  $("#login").style.display = "none"; $("#app").style.display = "block"; mostra("pedidos"); ouvePedidos();
   $("#contaTx").textContent = "Conectado como " + (DB.email() || "—");
   DB.ouvirAberto(a => { ABERTO = a; desenhaLoja(); });
   DB.ouvirCatalogo(c => {
@@ -416,7 +455,7 @@ async function salvaCat(msg){ CAT.categorias = [...new Set([...(CAT.categorias||
   try { await DB.salvarCatalogo(CAT); SUJO = false; marcaSujo(); msg && toast(`${IC("check")} ${msg}`); return true; } catch(e){ alert(ERRO(e)); return false; } }
 
 /* ---------- navegação ---------- */
-const VIEWS = { cardapio: ["Cardápio", "Adicione, edite e tire itens do cardápio"], taxas: ["Bairros e taxas", "Onde você entrega e quanto cobra"], qr: ["QR Code das mesas", "Placas personalizadas para imprimir"], loja: ["Dados da loja", "Informações que aparecem no cardápio"] };
+const VIEWS = { pedidos: ["Pedidos de hoje", "Toque na etapa: o status muda para o cliente e o WhatsApp dele abre com o aviso"], cardapio: ["Cardápio", "Adicione, edite e tire itens do cardápio"], taxas: ["Bairros e taxas", "Onde você entrega e quanto cobra"], qr: ["QR Code das mesas", "Placas personalizadas para imprimir"], loja: ["Dados da loja", "Informações que aparecem no cardápio"] };
 function mostra(v){ if(SUJO && v !== VIEW && !confirm("Você tem alterações sem salvar nesta tela. Sair mesmo assim?")) return;
   if(SUJO && v !== VIEW){ SUJO = false; marcaSujo(); desenhaTudo(); }
   VIEW = v; Object.keys(VIEWS).forEach(k => $("#v-" + k).classList.toggle("hid", k !== v));
@@ -634,6 +673,51 @@ $("#bPng").onclick = async () => { const S = 1200, c = document.createElement("c
   x.fillStyle = "#c3110f"; x.font = "800 64px 'Plus Jakarta Sans', Arial, sans-serif"; x.textAlign = "center"; x.fillText("Aponte a câmera e peça!", S/2, S + 70);
   x.fillStyle = "#555"; x.font = "600 40px 'Plus Jakarta Sans', Arial, sans-serif"; x.fillText((CAT && CAT.loja.nome) || "Lanche Conexão Sabor", S/2, S + 150);
   c.toBlob(b => { const u = URL.createObjectURL(b), l = document.createElement("a"); l.href = u; l.download = "qrcode-cardapio-conexao-sabor.png"; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); }, "image/png"); };
+
+/* ---------- pedidos de hoje: o dono avisa o status ao cliente ---------- */
+let PED = [], PFIL = "andamento", PED_IDS = null;
+const hm = t => t ? new Date(t).toLocaleTimeString("pt-BR", { timeZone: "America/Manaus", hour: "2-digit", minute: "2-digit" }) : "";
+const STI = { recebido: "bag", preparo: "chef", pronto: "bell", saiu: "moto", entregue: "party", cancelado: "x" };
+const labSt = (p,k) => k === "pronto" ? (p.modo === "mesa" ? "Pronto" : p.modo === "balcao" ? "Pronto p/ retirar" : "Pronto") : k === "entregue" ? (p.modo === "mesa" ? "Servido" : p.modo === "balcao" ? "Retirado" : "Entregue") : k === "saiu" ? "Saiu p/ entrega" : k === "recebido" ? "Novo" : STATUS[k].t;
+const MSG_ST = (p, st) => { const n = (p.cliente.nome || "").split(" ")[0], c = (CAT && CAT.loja.nome) || "Lanche Conexão Sabor";
+  return ({ preparo: `Olá, ${n}! 👨‍🍳 Seu pedido #${p.num} já está *em preparo* aqui no ${c}.`,
+    pronto: p.modo === "entrega" ? `✅ ${n}, seu pedido #${p.num} está *pronto* e já vai sair para entrega!` : p.modo === "mesa" ? `✅ ${n}, seu pedido #${p.num} está *pronto* e já vai para a sua mesa!` : `✅ ${n}, seu pedido #${p.num} está *pronto*! Pode vir retirar no balcão.`,
+    saiu: `🛵 ${n}, seu pedido #${p.num} *saiu para entrega*! Já já chega aí.`,
+    entregue: `🎉 Pedido #${p.num} finalizado. Obrigado pela preferência, ${n}! Volte sempre.`,
+    cancelado: `${n}, seu pedido #${p.num} foi cancelado. Qualquer dúvida, é só chamar aqui.` })[st] + `\n\nAcompanhe aqui: ${CARD_URL}?pedido=${p.id}`; };
+function bipNovo(){ try{ const a = window._ac = window._ac || new (window.AudioContext||window.webkitAudioContext)(), t = a.currentTime; [988,1319,988,1319].forEach((f,i) => { const o = a.createOscillator(), g = a.createGain(); o.type = "triangle"; o.frequency.value = f; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.0001,t+i*.2); g.gain.exponentialRampToValueAtTime(.4,t+i*.2+.02); g.gain.exponentialRampToValueAtTime(.0001,t+i*.2+.3); o.start(t+i*.2); o.stop(t+i*.2+.32); }); }catch(e){} }
+function ouvePedidos(){ DB.ouvirPedidosHoje(l => { const novos = PED_IDS ? l.filter(p => !PED_IDS.has(p.id)) : [];
+    PED_IDS = new Set(l.map(p => p.id)); PED = l.sort((a,b) => b.criado - a.criado); desenhaPedidos();
+    if(novos.length){ bipNovo(); toast(`${IC("bag")} Novo pedido #${novos[0].num}`, 3000); } },
+  e => { $("#pLista").innerHTML = `<div class="banner red">${IC("info")}<span>${esc(ERRO(e))}</span></div>`; }); }
+const fim = p => p.status === "entregue" || p.status === "cancelado";
+function desenhaPedidos(){ const and = PED.filter(p => !fim(p)), fin = PED.filter(fim), novos = PED.filter(p => p.status === "recebido").length;
+  $("#nPed").textContent = novos || ""; document.title = (novos ? `(${novos}) ` : "") + "Painel · Lanche Conexão Sabor";
+  $("#pFil").innerHTML = `<button class="${PFIL === "andamento" ? "on" : ""}" data-pf="andamento">Em andamento (${and.length})</button><button class="${PFIL === "fin" ? "on" : ""}" data-pf="fin">Finalizados (${fin.length})</button>`;
+  const l = PFIL === "andamento" ? and : fin;
+  $("#pLista").innerHTML = l.map(cardPedido).join("") || `<div class="vazio">${PFIL === "andamento" ? "Nenhum pedido em andamento agora.<br><small>Os pedidos que os clientes mandarem pelo cardápio aparecem aqui e também no seu WhatsApp.</small>" : "Nenhum pedido finalizado hoje."}</div>`; }
+function cardPedido(p){ const m = Math.floor((Date.now() - p.criado)/60000), tel = soDigitos(p.cliente.tel), et = ETAPAS(p.modo), at = et.indexOf(p.status);
+  const md = p.modo === "entrega" ? ["", "ENTREGA"] : p.modo === "mesa" ? ["mesa", "MESA " + esc(p.mesa||"")] : ["ret", "BALCÃO"];
+  return `<div class="pd${p.status === "recebido" ? " novo" : ""}"><div class="pdh"><span class="nm">#${esc(p.num)}</span><span class="md ${md[0]}">${md[1]}</span><span class="stt">${IC(STI[p.status])}${labSt(p, p.status)}</span>
+    <span class="tm">${hm(p.criado)}<b class="${m >= 45 && !fim(p) ? "late" : ""}">${m < 1 ? "agora" : m < 60 ? m + " min" : Math.floor(m/60) + "h" + String(m%60).padStart(2,"0")}</b></span></div>
+   <div class="pdb"><div class="cl"><span>${esc(p.cliente.nome)}</span>${tel ? `<a target="_blank" href="https://wa.me/${zapNum(tel) || "55" + tel}">${IC("zap","f")}${esc(p.cliente.tel)}</a>` : ""}</div>
+    <div class="its">${(p.itens||[]).map(i => `<div><span><b>${i.q}x</b> ${esc(i.n)}</span><span>${brl(i.q*i.p)}</span></div>`).join("")}</div>
+    ${p.obs ? `<div class="ob">Obs.: ${esc(p.obs)}</div>` : ""}
+    ${p.end ? `<div class="ad">${IC("pin")} ${esc(p.end.rua)}${p.end.num ? ", nº " + esc(p.end.num) : ""} — <b>${esc(p.end.bairro)}</b>${p.end.ref ? `<br>Ref.: ${esc(p.end.ref)}` : ""}${p.end.loc ? `<br><a target="_blank" href="${esc(p.end.loc)}">Ver localização no mapa</a>` : ""}</div>` : ""}
+    <div class="tt"><span>Total</span><span>${brl(p.total)}${p.taxaCombinar && p.modo === "entrega" ? " + taxa" : ""}</span></div>
+    <div class="pg">${esc(p.pag)}${p.troco ? ` · troco para ${esc(p.troco)}` : ""}${p.taxa ? ` · entrega ${brl(p.taxa)}` : ""}</div></div>
+   ${p.status === "cancelado" ? "" : `<div class="sts">${et.slice(1).map((k,i) => `<button data-pst="${k}" data-pid="${esc(p.id)}" class="${i + 1 <= at ? "feito" : i + 1 === at + 1 ? "prox" : ""}">${IC(i + 1 <= at ? "check" : STI[k])}${labSt(p,k)}</button>`).join("")}
+     ${!fim(p) ? `<button class="x" data-pst="cancelado" data-pid="${esc(p.id)}">${IC("x")}Cancelar</button>` : ""}</div>`}</div>`; }
+document.addEventListener("click", async e => {
+  const f = e.target.closest("[data-pf]"); if(f){ PFIL = f.dataset.pf; desenhaPedidos(); return; }
+  const b = e.target.closest("[data-pst]"); if(!b) return; const p = PED.find(x => x.id === b.dataset.pid), st = b.dataset.pst; if(!p) return;
+  if(st === "cancelado" && !confirm(`Cancelar o pedido #${p.num}?`)) return;
+  if(ETAPAS(p.modo).indexOf(st) <= ETAPAS(p.modo).indexOf(p.status) && st !== "cancelado"){ if(!confirm(`O pedido #${p.num} já passou dessa etapa. Voltar para "${labSt(p, st)}"?`)) return; }
+  const tel = zapNum(p.cliente.tel);
+  if(tel) window.open("https://wa.me/" + tel + "?text=" + encodeURIComponent(MSG_ST(p, st)), "_blank");
+  b.disabled = true;
+  try { await DB.status(p.id, st); toast(`${IC("check")} #${p.num}: ${labSt(p, st)}`); } catch(err){ alert(ERRO(err)); b.disabled = false; } });
+setInterval(() => { if(VIEW === "pedidos" && PED.length) desenhaPedidos(); }, 30000);
 /* início: se já estiver conectado, entra direto */
 DB.logado(ok => { if(ok) iniciar(); });
 </script>
